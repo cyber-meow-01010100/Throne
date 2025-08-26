@@ -1,200 +1,1818 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THRONE E-Learning</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background: linear-gradient(135deg, #1a3c8b, #00aaff);
-  position: relative;
-  overflow-x: hidden;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THRONE e-Learning</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1a3c8b;
+      --secondary: #4a6fc2;
+      --accent: #0b63d6;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --gradient-start: #0d47a1;
+      --gradient-end: #1976d2;
+    }
 
-/* Circular bokeh background */
-body::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.3) 15%, transparent 15%);
-  background-size: 150px 150px;
-  top: 0; left: 0;
-  z-index: 0;
-  animation: moveCircles 60s linear infinite;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-@keyframes moveCircles {
-  0% { transform: translate(0,0); }
-  100% { transform: translate(-50px,-50px); }
-}
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: var(--dark);
+      overflow-x: hidden;
+    }
 
-.container {
-  position: relative;
-  z-index: 1;
-  max-width: 1000px;
-  margin: 50px auto;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  padding: 40px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
 
-/* Header with logo */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 30px;
-}
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
 
-.header img {
-  width: 60px;
-  height: 60px;
-}
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
 
-.header h1 {
-  font-weight: bold;
-  font-size: 2.5rem;
-  color: #1a3c8b;
-  text-shadow: 0 0 10px #fff, 2px 2px 8px rgba(0,0,0,0.3);
-  margin: 0;
-}
+    /* Login Page */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
 
-.nav-tabs .nav-link {
-  color: #1a3c8b;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
+    .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
 
-.nav-tabs .nav-link.active {
-  background-color: #1a3c8b;
-  color: #fff;
-  border-radius: 10px 10px 0 0;
-}
+    .login-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
 
-.tab-content a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px;
-  margin: 6px 0;
-  background-color: #1a3c8b;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 8px;
-  transition: 0.2s;
-}
+    .logo-container {
+      margin-bottom: 20px;
+    }
 
-.tab-content a:hover {
-  background-color: #4a6fc2;
-  transform: scale(1.03);
-}
-
-.copy-btn {
-  background: #fff;
-  color: #1a3c8b;
-  border: none;
-  padding: 4px 8px;
-  border-radius: 5px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.copy-btn:hover { background-color: #e0e0e0; }
-
-p.contact {
-  text-align: center;
-  color: #003087;
-  font-weight: bold;
-  margin-top: 25px;
-  font-size: 16px;
-}
-
-@media (max-width: 576px) {
-  .container { padding: 20px; }
-  .nav-tabs .nav-link { font-size: 14px; }
-}
-
-.A{
-    width: 150px;
-      height: 150px;
+    .logo {
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
       object-fit: cover;
-}
+      border: 3px solid var(--primary);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
 
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
 
-</style>
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e1e5eb;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(11, 99, 214, 0.1);
+      outline: none;
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0a54b5;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+      transform: translateY(-2px);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-group .btn {
+      flex: 1;
+    }
+
+    .message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .error {
+      background: rgba(220, 53, 69, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(220, 53, 69, 0.2);
+    }
+
+    .success {
+      background: rgba(40, 167, 69, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(40, 167, 69, 0.2);
+    }
+
+    .floating-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .shape-1 {
+      width: 200px;
+      height: 200px;
+      top: -50px;
+      left: -50px;
+    }
+
+    .shape-2 {
+      width: 150px;
+      height: 150px;
+      bottom: 100px;
+      right: -50px;
+    }
+
+    .shape-3 {
+      width: 100px;
+      height: 100px;
+      top: 50%;
+      left: 70%;
+    }
+
+    /* Main App */
+    #mainApp {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .app-container {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(26, 60, 139, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand h1 {
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--primary);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin: 0;
+    }
+
+    .user-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .logout-btn {
+      background: var(--danger);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #bd2130;
+      transform: translateY(-2px);
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      border-bottom: 2px solid rgba(26, 60, 139, 0.1);
+      margin-bottom: 25px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 5px;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-item {
+      flex: 0 0 auto;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px 10px 0 0;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: rgba(26, 60, 139, 0.1);
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Search Bar */
+    .search-container {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 45px 12px 15px;
+      border: 2px solid #e1e5eb;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(11, 99, 214, 0.1);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+    }
+
+    /* Content Cards */
+    .resource-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .resource-info {
+      flex: 1;
+    }
+
+    .resource-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .resource-description {
+      color: #6c757d;
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .resource-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .view-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+
+    .view-btn:hover {
+      background: var(--secondary);
+    }
+
+    .copy-btn {
+      background: var(--light);
+      color: var(--dark);
+      border: 1px solid #e1e5eb;
+    }
+
+    .copy-btn:hover {
+      background: #e9ecef;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      color: #6c757d;
+      font-family: monospace;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    .toast {
+      background: white;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toast-in 0.3s ease, toast-out 0.3s ease 2.7s;
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    .toast.success {
+      border-left: 4px solid var(--success);
+    }
+
+    .toast.error {
+      border-left: 4px solid var(--danger);
+    }
+
+    .toast-icon {
+      font-size: 20px;
+    }
+
+    .toast.success .toast-icon {
+      color: var(--success);
+    }
+
+    .toast.error .toast-icon {
+      color: var(--danger);
+    }
+
+    .toast-message {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border: 1px solid #e1e5eb;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .user-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .user-table th, .user-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e1e5eb;
+    }
+
+    .user-table th {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .user-table tr:hover {
+      background-color: rgba(26, 60, 139, 0.05);
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Angry Cat Animation */
+    .cat-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cat-container.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .cat-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .cat-face {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .cat-message {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-bottom: 20px;
+    }
+
+    /* Subject Categories */
+    .subject-category {
+      margin-bottom: 30px;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    /* Medium Badges */
+    .medium-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .sinhala {
+      background-color: #ff6b6b;
+      color: white;
+    }
+
+    .english {
+      background-color: #4ecdc4;
+      color: white;
+    }
+
+    /* Not Available Message */
+    .not-available {
+      text-align: center;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      color: #6c757d;
+      font-style: italic;
+    }
+
+    /* Success Animation */
+    .success-animation {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .checkmark {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: block;
+      stroke-width: 5;
+      stroke: #4bb71b;
+      stroke-miterlimit: 10;
+      box-shadow: 0 0 15px rgba(75, 183, 27, 0.5);
+      animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+      border-radius: 50%;
+    }
+
+    .checkmark-circle {
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      stroke-width: 5;
+      stroke-miterlimit: 10;
+      stroke: #4bb71b;
+      fill: none;
+      animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+
+    .checkmark-check {
+      transform-origin: 50% 50%;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+    }
+
+    @keyframes stroke {
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes scale {
+      0%, 100% {
+        transform: none;
+      }
+      50% {
+        transform: scale3d(1.1, 1.1, 1);
+      }
+    }
+
+    @keyframes fill {
+      100% {
+        box-shadow: inset 0px 0px 0px 30px #4bb71b;
+      }
+    }
+
+    @keyframes toast-in {
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes toast-out {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .brand h1 {
+        font-size: 2rem;
+      }
+      
+      .user-controls {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .nav-link {
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+      
+      .resource-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .resource-actions {
+        width: 100%;
+      }
+      
+      .action-btn {
+        flex: 1;
+        justify-content: center;
+      }
+      
+      .action-cell {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .login-box {
+        padding: 20px;
+      }
+      
+      .btn-group {
+        flex-direction: column;
+      }
+      
+      .brand {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Animation Keyframes */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="header">
-    <img src="https://img.freepik.com/premium-vector/artistic-colorful-brain-logo-design_658271-955.jpg" alt="Illuminate Logo" class="A">
-    <h1>THRONE e-Learning</h1>
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Angry Cat Container -->
+<div class="cat-container" id="catContainer">
+  <div class="cat-box">
+    <div class="cat-face">😾</div>
+    <div class="cat-message">Wrong password! Try again.</div>
+    <button class="btn btn-primary" onclick="hideCat()">OK</button>
   </div>
+</div>
 
-  <!-- Tabs -->
-  <ul class="nav nav-tabs" id="learningTabs" role="tablist">
-    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#al-art">🎨 A/L Art</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tech">💻 Technology</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#commerce">💼 Commerce</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bio">🧬 Bio</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#math">📐 Maths</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cert">🏆 Free Certificate Courses</button></li>
-  </ul>
-
-  <!-- Tab content -->
-  <div class="tab-content mt-3">
-    <div class="tab-pane fade show active" id="al-art">
-      <a href="https://www.coursera.org/">Coursera <button class="copy-btn" onclick="copyLink('https://www.coursera.org/')">Copy</button></a>
-      <a href="https://alison.com/tag/art">Alison <button class="copy-btn" onclick="copyLink('https://alison.com/tag/art')">Copy</button></a>
-      <a href="https://www.sliit.lk/">SLIIT <button class="copy-btn" onclick="copyLink('https://www.sliit.lk/')">Copy</button></a>
-    </div>
-    <div class="tab-pane fade" id="tech">
-      <a href="https://www.coursera.org/courses?query=technology">Coursera <button class="copy-btn" onclick="copyLink('https://www.coursera.org/courses?query=technology')">Copy</button></a>
-      <a href="https://www.netacad.com/courses/all-courses">Cisco <button class="copy-btn" onclick="copyLink('https://www.netacad.com/courses/all-courses')">Copy</button></a>
-      <a href="https://www.nationaluniversity.lk/">National University <button class="copy-btn" onclick="copyLink('https://www.nationaluniversity.lk/')">Copy</button></a>
-    </div>
-    <div class="tab-pane fade" id="commerce">
-      <a href="https://www.coursera.org/courses?query=commerce">Coursera <button class="copy-btn" onclick="copyLink('https://www.coursera.org/courses?query=commerce')">Copy</button></a>
-      <a href="https://alison.com/tag/business">Alison <button class="copy-btn" onclick="copyLink('https://alison.com/tag/business')">Copy</button></a>
-      <a href="https://www.mrt.ac.lk/">Moratuwa University <button class="copy-btn" onclick="copyLink('https://www.mrt.ac.lk/')">Copy</button></a>
-    </div>
-    <div class="tab-pane fade" id="bio">
-      <a href="https://www.coursera.org/courses?query=biology">Coursera <button class="copy-btn" onclick="copyLink('https://www.coursera.org/courses?query=biology')">Copy</button></a>
-      <a href="https://www.khanacademy.org/science/biology">Khan Academy <button class="copy-btn" onclick="copyLink('https://www.khanacademy.org/science/biology')">Copy</button></a>
-      <a href="https://www.open.ac.lk/">Open University <button class="copy-btn" onclick="copyLink('https://www.open.ac.lk/')">Copy</button></a>
-    </div>
-    <div class="tab-pane fade" id="math">
-      <a href="https://www.coursera.org/courses?query=mathematics">Coursera <button class="copy-btn" onclick="copyLink('https://www.coursera.org/courses?query=mathematics')">Copy</button></a>
-      <a href="https://www.khanacademy.org/math">Khan Academy <button class="copy-btn" onclick="copyLink('https://www.khanacademy.org/math')">Copy</button></a>
-      <a href="https://www.sjp.ac.lk/">SJP University <button class="copy-btn" onclick="copyLink('https://www.sjp.ac.lk/')">Copy</button></a>
-    </div>
-    <div class="tab-pane fade" id="cert">
-      <a href="https://www.netacad.com/courses/all-courses">Cisco <button class="copy-btn" onclick="copyLink('https://www.netacad.com/courses/all-courses')">Copy</button></a>
-      <a href="https://alison.com/courses">Alison <button class="copy-btn" onclick="copyLink('https://alison.com/courses')">Copy</button></a>
-      <a href="https://www.coursera.org/courses?query=free%20certificate">Coursera <button class="copy-btn" onclick="copyLink('https://www.coursera.org/courses?query=free%20certificate')">Copy</button></a>
+<!-- Create Account Modal -->
+<div class="modal fade" id="createAccountModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Create New Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newUsername" class="form-label">Username</label>
+          <input type="text" id="newUsername" class="form-input" placeholder="Enter username">
+        </div>
+        <div class="form-group">
+          <label for="newPassword" class="form-label">Password</label>
+          <div class="input-with-icon">
+            <input type="password" id="newPassword" class="form-input" placeholder="Enter password">
+            <span class="input-icon" id="toggleNewPassword">
+              <i class="fas fa-eye"></i>
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm password">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="createAccount()">Create Account</button>
+      </div>
     </div>
   </div>
+</div>
 
-  <p style="text-align: center; font-family: 'Courier New';">Throne-version-1.0</p>
+<!-- Account Created Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-5">
+        <div class="success-animation">
+          <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+        <h3 class="mt-4 mb-3">Account Created Successfully!</h3>
+        <p>Your account has been created. You can now login with your credentials.</p>
+        <button type="button" class="btn btn-primary mt-3" data-bs-dismiss="modal">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
 
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editUserIndex">
+        <div class="form-group">
+          <label for="editUsername" class="form-label">Username</label>
+          <input type="text" id="editUsername" class="form-input" placeholder="Enter username">
+        </div>
+        <div class="form-group">
+          <label for="editPassword" class="form-label">New Password (leave blank to keep current)</label>
+          <div class="input-with-icon">
+            <input type="password" id="editPassword" class="form-input" placeholder="Enter new password">
+            <span class="input-icon" id="toggleEditPassword">
+              <i class="fas fa-eye"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveUserChanges()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-container">
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  
+  <div class="login-box fade-in">
+    <div class="logo-container">
+      <img src="https://img.freepik.com/premium-vector/artistic-colorful-brain-logo-design_658271-955.jpg" alt="THRONE Logo" class="logo">
+    </div>
+    
+    <h2 class="mb-4">Welcome to THRONE</h2>
+    
+    <div class="form-group">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" id="username" class="form-input" placeholder="Enter your username">
+    </div>
+    
+    <div class="form-group">
+      <label for="password" class="form-label">Password</label>
+      <div class="input-with-icon">
+        <input type="password" id="password" class="form-input" placeholder="Enter your password">
+        <span class="input-icon" id="togglePassword">
+          <i class="fas fa-eye"></i>
+        </span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label class="checkbox-container">
+        <input type="checkbox" id="rememberMe">
+        <span class="checkmark"></span>
+        Remember me
+      </label>
+    </div>
+    
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="login()">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+      <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#createAccountModal">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+    </div>
+    
+    <div id="message" class="message"></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp">
+  <div class="app-container">
+    <div class="header">
+      <div class="brand">
+        <img src="https://img.freepik.com/premium-vector/artistic-colorful-brain-logo-design_658271-955.jpg" alt="THRONE Logo">
+        <h1>THRONE e-Learning</h1>
+      </div>
+      
+      <div class="user-controls">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">P</div>
+          <span id="userGreeting">Hello, User!</span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Panel (only visible to admin) -->
+    <div class="admin-panel" id="adminPanel">
+      <div class="admin-header">
+        <h3>Admin Panel - User Management</h3>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+            <!-- Users will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search resources...">
+      <i class="fas fa-search search-icon"></i>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs" id="learningTabs">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#art"><i class="fas fa-palette"></i> A/L Art</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tech"><i class="fas fa-laptop-code"></i> Technology</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#commerce"><i class="fas fa-chart-line"></i> Commerce</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bio"><i class="fas fa-dna"></i> Bio Science</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#math"><i class="fas fa-calculator"></i> Mathematics</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cert"><i class="fas fa-certificate"></i> Certificate Courses</button></li>
+    </ul>
+
+    <!-- CONTENT -->
+    <div class="tab-content mt-4">
+
+      <!-- ART -->
+      <div class="tab-pane fade show active" id="art">
+        <div class="subject-category">
+          <h3 class="category-title">Sinhala Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Sinhala <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">Comprehensive A/L Sinhala lessons and resources</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Sinhala+Lessons', 'Sinhala link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Art <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Art lessons and tutorials</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Art+Sri+Lanka')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Art+Sri+Lanka', 'Art link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">English Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Art & Design <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L Art and Design resources for English medium students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+Art+and+Design')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+Art+and+Design', 'Art & Design link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNOLOGY -->
+      <div class="tab-pane fade" id="tech">
+        <div class="subject-category">
+          <h3 class="category-title">Sinhala Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">ICT <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L ICT resources for Sri Lankan students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+ICT+Sri+Lanka')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+ICT+Sri+Lanka', 'ICT link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">English Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">ICT <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L ICT resources for English medium students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+ICT')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+ICT', 'ICT English link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMERCE -->
+      <div class="tab-pane fade" id="commerce">
+        <div class="subject-category">
+          <h3 class="category-title">Sinhala Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Accounting <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Accounting lessons in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Accounting+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Accounting+Sinhala+Lessons', 'Accounting link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Business Studies <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Business Studies in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Business+Studies+Sinhala')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Business+Studies+Sinhala', 'Business Studies link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Economics <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Economics lessons in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Economics+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Economics+Sinhala+Lessons', 'Economics link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">English Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Accounting <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L Accounting resources for English medium students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+Accounting')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+Accounting', 'Accounting English link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Business Studies <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L Business Studies for English medium students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+Business+Studies')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+Business+Studies', 'Business Studies English link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">Websites for Further Learning</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Commerce e-Learning Portal</h3>
+              <p class="resource-description">Comprehensive A/L Commerce resources and materials</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.e-thaksalawa.moe.gov.lk/moodle/course/index.php?categoryid=25')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.e-thaksalawa.moe.gov.lk/moodle/course/index.php?categoryid=25', 'Commerce portal link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIO SCIENCE -->
+      <div class="tab-pane fade" id="bio">
+        <div class="subject-category">
+          <h3 class="category-title">Sinhala Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Biology <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Biology lessons in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Biology+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Biology+Sinhala+Lessons', 'Biology link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Chemistry <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Chemistry lessons in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Chemistry+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Chemistry+Sinhala+Lessons', 'Chemistry link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Physics <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Physics lessons in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Physics+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Physics+Sinhala+Lessons', 'Physics link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">English Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Biology <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L Biology resources for English medium students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+Biology')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+Biology', 'Biology English link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Chemistry <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L Chemistry resources for English medium students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+Chemistry')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+Chemistry', 'Chemistry English link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">Websites for Further Learning</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Bio Science e-Learning Portal</h3>
+              <p class="resource-description">Comprehensive A/L Bio Science resources and materials</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.e-thaksalawa.moe.gov.lk/moodle/course/index.php?categoryid=26')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.e-thaksalawa.moe.gov.lk/moodle/course/index.php?categoryid=26', 'Bio Science portal link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATHEMATICS -->
+      <div class="tab-pane fade" id="math">
+        <div class="subject-category">
+          <h3 class="category-title">Sinhala Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Combined Mathematics <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Combined Mathematics lessons in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Combined+Maths+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Combined+Maths+Sinhala+Lessons', 'Combined Maths link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Pure Mathematics <span class="medium-badge sinhala">Sinhala</span></h3>
+              <p class="resource-description">A/L Pure Mathematics lessons in Sinhala</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A%2FL+Pure+Maths+Sinhala+Lessons')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A%2FL+Pure+Maths+Sinhala+Lessons', 'Pure Maths link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">English Medium</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Mathematics <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L Mathematics resources for English medium students</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+Mathematics')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+Mathematics', 'Mathematics English link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Further Mathematics <span class="medium-badge english">English</span></h3>
+              <p class="resource-description">A/L Further Mathematics resources</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.youtube.com/results?search_query=A+Level+Further+Mathematics')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.youtube.com/results?search_query=A+Level+Further+Mathematics', 'Further Mathematics link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">Websites for Further Learning</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Mathematics e-Learning Portal</h3>
+              <p class="resource-description">Comprehensive A/L Mathematics resources and materials</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.e-thaksalawa.moe.gov.lk/moodle/course/index.php?categoryid=27')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.e-thaksalawa.moe.gov.lk/moodle/course/index.php?categoryid=27', 'Mathematics portal link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Khan Academy - Math</h3>
+              <p class="resource-description">Free math resources for all levels</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.khanacademy.org/math')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.khanacademy.org/math', 'Khan Academy link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATE COURSES -->
+      <div class="tab-pane fade" id="cert">
+        <div class="subject-category">
+          <h3 class="category-title">Technology Certificate Courses</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Cisco Networking Academy</h3>
+              <p class="resource-description">Free networking and cybersecurity courses with certificates</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.netacad.com/courses/all-courses')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.netacad.com/courses/all-courses', 'Cisco link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Google IT Support Professional Certificate</h3>
+              <p class="resource-description">Beginner-level IT support certificate from Google</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.coursera.org/professional-certificates/google-it-support')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.coursera.org/professional-certificates/google-it-support', 'Google IT Support link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">Art Certificate Courses</h3>
+          <div class="not-available">
+            <p>No free certificate courses available for Art at this time.</p>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">Business Certificate Courses</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">Google Project Management Professional Certificate</h3>
+              <p class="resource-description">Develop project management skills with this professional certificate</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.coursera.org/professional-certificates/google-project-management')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.coursera.org/professional-certificates/google-project-management', 'Google Project Management link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subject-category">
+          <h3 class="category-title">University Certificate Courses</h3>
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">SLIIT Certificate Courses</h3>
+              <p class="resource-description">Various certificate courses in IT and Business from SLIIT</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://www.sliit.lk/certificate-courses/')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://www.sliit.lk/certificate-courses/', 'SLIIT link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3 class="resource-title">University of Moratuwa Short Courses</h3>
+              <p class="resource-description">Professional development courses from University of Moratuwa</p>
+            </div>
+            <div class="resource-actions">
+              <button class="action-btn view-btn" onclick="openLink('https://ce.mrt.ac.lk/')">
+                <i class="fas fa-external-link-alt"></i> View
+              </button>
+              <button class="action-btn copy-btn" onclick="copyLink('https://ce.mrt.ac.lk/', 'Moratuwa University link copied!')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <p>Throne-version-2.0 | Advanced e-Learning Platform</p>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-function copyLink(url) {
-  navigator.clipboard.writeText(url).then(()=>{alert('Link copied: '+url)});
-}
-</script>
+  // Enhanced JavaScript with more functionality
+  let users = JSON.parse(localStorage.getItem('users') || '[]');
+  let currentUser = null;
+  
+  // Initialize the application
+  document.addEventListener('DOMContentLoaded', function() {
+    // Check if user was previously logged in
+    const rememberedUser = localStorage.getItem('rememberedUser');
+    if (rememberedUser) {
+      document.getElementById('username').value = rememberedUser;
+      document.getElementById('rememberMe').checked = true;
+    }
+    
+    // Add password visibility toggle for login
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const icon = this.querySelector('i');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+    
+    // Add password visibility toggle for new password
+    document.getElementById('toggleNewPassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('newPassword');
+      const icon = this.querySelector('i');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+    
+    // Add password visibility toggle for edit password
+    document.getElementById('toggleEditPassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('editPassword');
+      const icon = this.querySelector('i');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+    
+    // Add search functionality
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const resourceCards = document.querySelectorAll('.resource-card');
+        
+        resourceCards.forEach(card => {
+          const title = card.querySelector('.resource-title').textContent.toLowerCase();
+          const description = card.querySelector('.resource-description').textContent.toLowerCase();
+          
+          if (title.includes(searchTerm) || description.includes(searchTerm)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+  });
 
+  function createAccount() {
+    const u = document.getElementById('newUsername').value;
+    const p = document.getElementById('newPassword').value;
+    const cp = document.getElementById('confirmPassword').value;
+    
+    // Validate inputs
+    if (!u || !p || !cp) {
+      showToast('Please fill in all fields', 'error');
+      return;
+    }
+    
+    if (p !== cp) {
+      showToast('Passwords do not match', 'error');
+      return;
+    }
+    
+    // Validate password strength
+    if (p.length < 6) {
+      showToast('Password should be at least 6 characters long', 'error');
+      return;
+    }
+    
+    // Check if username already exists
+    if (users.some(user => user.username === u)) {
+      showToast('Username already exists', 'error');
+      return;
+    }
+    
+    users.push({username: u, password: p});
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    // Show success modal
+    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+    successModal.show();
+    
+    // Close the create account modal
+    bootstrap.Modal.getInstance(document.getElementById('createAccountModal')).hide();
+    
+    // Clear the form
+    document.getElementById('newUsername').value = '';
+    document.getElementById('newPassword').value = '';
+    document.getElementById('confirmPassword').value = '';
+  }
+
+  function login() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    const rememberMe = document.getElementById('rememberMe').checked;
+    const message = document.getElementById('message');
+    message.innerHTML = "";
+    
+    // Validate inputs
+    if (!u || !p) {
+      showToast('Please fill in all fields', 'error');
+      return;
+    }
+    
+    // Check admin credentials
+    if (u === "Pramodi" && p === "20031030") {
+      currentUser = {username: u, isAdmin: true};
+      if (rememberMe) {
+        localStorage.setItem('rememberedUser', u);
+      } else {
+        localStorage.removeItem('rememberedUser');
+      }
+      showToast('Admin login successful!', 'success');
+      setTimeout(() => {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+        document.getElementById("userGreeting").textContent = `Hello, ${u}!`;
+        document.getElementById("userAvatar").textContent = u.charAt(0).toUpperCase();
+        
+        // Show admin panel for admin user
+        document.getElementById("adminPanel").style.display = "block";
+        populateUserTable();
+      }, 1000);
+      return;
+    }
+    
+    // Check regular user credentials
+    const user = users.find(x => x.username === u && x.password === p);
+    if (user) {
+      currentUser = user;
+      if (rememberMe) {
+        localStorage.setItem('rememberedUser', u);
+      } else {
+        localStorage.removeItem('rememberedUser');
+      }
+      showToast('Login successful!', 'success');
+      setTimeout(() => {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+        document.getElementById("userGreeting").textContent = `Hello, ${u}!`;
+        document.getElementById("userAvatar").textContent = u.charAt(0).toUpperCase();
+        
+        // Hide admin panel for regular users
+        document.getElementById("adminPanel").style.display = "none";
+      }, 1000);
+    } else {
+      // Show angry cat for wrong password
+      document.getElementById('catContainer').classList.add('show');
+    }
+  }
+
+  function hideCat() {
+    document.getElementById('catContainer').classList.remove('show');
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById("mainApp").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById('password').value = "";
+    showToast('Logged out successfully', 'success');
+  }
+
+  function copyLink(url, message) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast(message || 'Link copied to clipboard', 'success');
+    }).catch(err => {
+      showToast('Failed to copy link', 'error');
+    });
+  }
+
+  function openLink(url) {
+    window.open(url, '_blank');
+  }
+
+  function showToast(message, type) {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+      <div class="toast-icon">
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+      </div>
+      <div class="toast-message">${message}</div>
+    `;
+    
+    document.getElementById('toastContainer').appendChild(toast);
+    
+    // Remove toast after animation completes
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+
+  // Admin functions
+  function populateUserTable() {
+    const tableBody = document.getElementById('userTableBody');
+    tableBody.innerHTML = '';
+    
+    users.forEach((user, index) => {
+      const row = document.createElement('tr');
+      
+      row.innerHTML = `
+        <td>${user.username}</td>
+        <td class="action-cell">
+          <button class="btn btn-sm btn-warning" onclick="editUser(${index})">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+          <button class="btn btn-sm btn-danger" onclick="deleteUser(${index})">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </td>
+      `;
+      
+      tableBody.appendChild(row);
+    });
+  }
+
+  function editUser(index) {
+    const user = users[index];
+    document.getElementById('editUserIndex').value = index;
+    document.getElementById('editUsername').value = user.username;
+    document.getElementById('editPassword').value = '';
+    
+    // Show the modal
+    new bootstrap.Modal(document.getElementById('editUserModal')).show();
+  }
+
+  function saveUserChanges() {
+    const index = document.getElementById('editUserIndex').value;
+    const newUsername = document.getElementById('editUsername').value;
+    const newPassword = document.getElementById('editPassword').value;
+    
+    if (!newUsername) {
+      showToast('Username is required', 'error');
+      return;
+    }
+    
+    // Check if username is already taken (excluding current user)
+    if (users.some((user, i) => i != index && user.username === newUsername)) {
+      showToast('Username already exists', 'error');
+      return;
+    }
+    
+    // Update user
+    users[index].username = newUsername;
+    if (newPassword) {
+      users[index].password = newPassword;
+    }
+    
+    localStorage.setItem('users', JSON.stringify(users));
+    showToast('User updated successfully', 'success');
+    
+    // Refresh the table
+    populateUserTable();
+    
+    // Hide the modal
+    bootstrap.Modal.getInstance(document.getElementById('editUserModal')).hide();
+  }
+
+  function deleteUser(index) {
+    if (confirm('Are you sure you want to delete this user?')) {
+      users.splice(index, 1);
+      localStorage.setItem('users', JSON.stringify(users));
+      showToast('User deleted successfully', 'success');
+      populateUserTable();
+    }
+  }
+</script>
 </body>
 </html>
